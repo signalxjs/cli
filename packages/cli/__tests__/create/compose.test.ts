@@ -262,7 +262,7 @@ describe('.env (#113)', () => {
         else expect(pkg.scripts.start ?? '').not.toContain(FLAG);
 
         expect(tree.has('.env.example')).toBe(serverFn);
-        if (serverFn) expect(Buffer.from(tree.get('.env.example')!).toString()).toMatch(/^EXAMPLE_API_KEY=$/m);
+        if (serverFn) expect(text(tree.get('.env.example')!)).toMatch(/^EXAMPLE_API_KEY=$/m);
         const readme = text(tree.get('README.md')!)!;
         expect(readme.includes('Copy `.env.example` to `.env`')).toBe(serverFn);
         expect(text(tree.get('.gitignore')!)).toMatch(/^\.env\n\.env\.\*\n!\.env\.example$/m);

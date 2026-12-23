@@ -5193,7 +5193,13 @@ exports[`composeProject > ssr-cloudflare-islands-server-fn > matches the snapsho
 {
   "files": [
     "==> .env.example <==
-<binary 314 bytes>",
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -8002,7 +8008,13 @@ exports[`composeProject > ssr-node-all-extras > matches the snapshot 1`] = `
 {
   "files": [
     "==> .env.example <==
-<binary 314 bytes>",
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -9856,7 +9868,13 @@ exports[`composeProject > ssr-node-resume-server-fn-testing > matches the snapsh
 {
   "files": [
     "==> .env.example <==
-<binary 314 bytes>",
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -10422,7 +10440,13 @@ exports[`composeProject > ssr-node-server-fn > matches the snapshot 1`] = `
 {
   "files": [
     "==> .env.example <==
-<binary 314 bytes>",
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
