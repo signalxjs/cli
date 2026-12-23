@@ -10,7 +10,7 @@
 export const SIGX_CORE = '^1.1.0';
 
 /** `@sigx/cli`'s own single-minor range, for templates whose scripts run `sigx`. */
-export const SIGX_CLI = '^0.14.0';
+export const SIGX_CLI = '^0.15.0';
 
 /** Packages on the core line (mirrors scripts/lib/core-deps.mjs). */
 export const SIGX_CORE_PACKAGES: ReadonlySet<string> = new Set([
@@ -37,11 +37,11 @@ export const SIGX_COMPANIONS: Readonly<Record<string, string>> = {
     '@sigx/store': '^0.14.0',
     '@sigx/ssg': '^0.22.0',
     '@sigx/ssg-theme-daisyui': '^0.22.0',
-    '@sigx/daisyui': '^0.13.0',
+    '@sigx/daisyui': '^0.15.0',
     '@sigx/terminal': '^0.13.0',
     '@sigx/terminal-dev': '^0.13.0',
-    '@sigx/actors': '^0.11.0',
-    '@sigx/actors-cloudflare': '^0.11.0',
+    '@sigx/actors': '^0.12.0',
+    '@sigx/actors-cloudflare': '^0.12.0',
     '@sigx/lynx': '^0.34.0',
 };
 

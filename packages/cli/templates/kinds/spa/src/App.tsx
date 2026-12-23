@@ -7,9 +7,9 @@ import { useTranslation, useLocale } from '@sigx/i18n';
 // @sigx:endif
 // @sigx:if !router
 import { Counter } from './components/Counter';
-// @sigx:endif
 // @sigx:if server-fn
 import { ServerGreeting } from './components/ServerGreeting';
+// @sigx:endif
 // @sigx:endif
 
 /**
