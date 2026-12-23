@@ -4,9 +4,19 @@ All notable changes to this repository are documented here. Per-package changelo
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-23
+
+`@sigx/cli` 0.15.0, `@sigx/create` 0.11.0. New web and terminal projects start on SignalX core 1.1.
+
 ### Changed
 
-- **`@sigx/cli`**: generated projects use SignalX core `^1.1.0` (was `^1.0.0`).
+- **New projects use SignalX core `^1.1.0`** (was `^1.0.0`).
+- **New daisyUI projects use `@sigx/daisyui` `^0.15.0`** (was `^0.13.0`). With older versions, most `width`, `height`, `padding`, `margin` and `gap` values of its components have no effect. For an existing project, set the range yourself and look over your layouts: values that did nothing now apply. It needs core 1.1.
+- Lynx projects stay on `@sigx/lynx` `^0.34.0`.
+
+### Fixed
+
+- `lint` passes in a new SSR project with both the router and server functions. `src/App.tsx` imported a component that only the home page uses.
 
 ## [0.14.0] - 2026-09-28
 

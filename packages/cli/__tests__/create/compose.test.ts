@@ -101,6 +101,22 @@ describe('composeProject', () => {
             }
         });
 
+        it('uses every name it imports', () => {
+            const unused: string[] = [];
+            for (const path of files) {
+                if (!/\.tsx?$/.test(path)) continue;
+                const body = text(tree.get(path)!)!;
+                const code = body.replace(/^import .*$/gm, '');
+                for (const [, names] of body.matchAll(/^import (?:type )?\{([^}]*)\} from/gm)) {
+                    for (const entry of names.split(',')) {
+                        const name = entry.trim().split(/\s+/).pop()!; // the local name in `type a as b`
+                        if (name && !new RegExp(`\\b${name}\\b`).test(code)) unused.push(`${path}: ${name}`);
+                    }
+                }
+            }
+            expect(unused).toEqual([]);
+        });
+
         it('resolves every relative import inside the tree', () => {
             for (const path of files) {
                 if (!/\.(tsx?|mjs|mdx)$/.test(path)) continue;

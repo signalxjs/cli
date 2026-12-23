@@ -172,7 +172,7 @@ export default defineConfig({
         "@sigx/lynx-websocket": "^0.34.0"
     },
     "devDependencies": {
-        "@sigx/cli": "^0.14.0",
+        "@sigx/cli": "^0.15.0",
         "@sigx/lynx-cli": "^0.34.0",
         "@sigx/lynx-plugin": "^0.34.0",
         "@sigx/lynx-dev-client": "^0.34.0",
@@ -597,7 +597,7 @@ export default defineConfig({
         "@sigx/lynx-websocket": "^0.34.0"
     },
     "devDependencies": {
-        "@sigx/cli": "^0.14.0",
+        "@sigx/cli": "^0.15.0",
         "@sigx/lynx-cli": "^0.34.0",
         "@sigx/lynx-plugin": "^0.34.0",
         "@sigx/lynx-dev-client": "^0.34.0",
@@ -1158,7 +1158,7 @@ Tailwind CSS 4 + daisyUI 5. Themes are declared in \`src/styles.css\` (\`@plugin
     },
     "dependencies": {
         "sigx": "<core>",
-        "@sigx/daisyui": "^0.13.0"
+        "@sigx/daisyui": "^0.15.0"
     },
     "devDependencies": {
         "@sigx/vite": "<core>",
@@ -2815,7 +2815,7 @@ The build renders every route to \`dist/\` as static HTML (plus \`sitemap.xml\`,
         "@sigx/ssg": "^0.22.0"
     },
     "devDependencies": {
-        "@sigx/cli": "^0.14.0",
+        "@sigx/cli": "^0.15.0",
         "@sigx/vite": "<core>",
         "typescript": "^7.0.2",
         "vite": "^8.3.1"
@@ -3150,7 +3150,7 @@ The build renders every route to \`dist/\` as static HTML (plus \`sitemap.xml\`,
         "@sigx/ssg": "^0.22.0"
     },
     "devDependencies": {
-        "@sigx/cli": "^0.14.0",
+        "@sigx/cli": "^0.15.0",
         "@sigx/vite": "<core>",
         "@tailwindcss/vite": "^4.3.0",
         "daisyui": "^5.7.0",
@@ -3427,7 +3427,7 @@ The build renders every route to \`dist/\` as static HTML (plus \`sitemap.xml\`,
         "@sigx/ssg": "^0.22.0"
     },
     "devDependencies": {
-        "@sigx/cli": "^0.14.0",
+        "@sigx/cli": "^0.15.0",
         "@sigx/vite": "<core>",
         "happy-dom": "^20.14.0",
         "oxlint": "^1.85.0",
@@ -8212,7 +8212,6 @@ describe('App', () => {
 import { component } from 'sigx';
 import { RouterView, Link } from '@sigx/router';
 import { useTranslation, useLocale } from '@sigx/i18n';
-import { ServerGreeting } from './components/ServerGreeting';
 
 /**
  * The root component. \`signal\` creates reactive state; the render function
@@ -8727,7 +8726,7 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     },
     "dependencies": {
         "sigx": "<core>",
-        "@sigx/daisyui": "^0.13.0",
+        "@sigx/daisyui": "^0.15.0",
         "@sigx/server-renderer": "<core>",
         "express": "^5.2.1"
     },
