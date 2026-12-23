@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. Per-package changelo
 
 ## [Unreleased]
 
+### Fixed
+
+- The pages of a new static site look finished (#146). Their text is a left-aligned column in the middle of the window; it was off centre. A heading's `#` link shows only while you point at the heading. Code blocks get the frame, the copy button and the light and dark colours of `@sigx/ssg`, whose stylesheet the template now imports.
+
 ## [0.15.0] - 2026-12-23
 
 `@sigx/cli` 0.15.0, `@sigx/create` 0.11.0. New web and terminal projects start on SignalX core 1.1.

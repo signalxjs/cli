@@ -1,5 +1,8 @@
 /* Plain CSS starter — the class names match daisyUI's, so swapping in
    Tailwind + daisyUI later keeps the markup as-is. */
+/* What @sigx/ssg renders itself: code windows, heading anchors. */
+@import "@sigx/ssg/styles.css";
+
 :root {
     color-scheme: light dark;
     --bg: #f6f7fb;
@@ -86,6 +89,8 @@ code {
 
 .nav { display: flex; gap: 1rem; }
 .app-footer { text-align: center; padding: 1rem; font-size: 0.9rem; }
-.prose { max-width: 42rem; width: 100%; }
+/* The page: a column in the middle, not the starter's centring grid. */
+.app-main.prose { display: block; place-items: normal; max-width: 42rem; width: 100%; margin-inline: auto; }
+.prose .card { margin: 1.5rem auto; }
 .prose h1 { font-size: 2rem; margin: 0 0 1rem; }
 .prose ul { padding-left: 1.5rem; }

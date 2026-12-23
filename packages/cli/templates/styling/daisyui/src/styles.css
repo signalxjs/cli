@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* @sigx:if ssg */
+/* What @sigx/ssg renders itself: code windows, heading anchors. */
+@import "@sigx/ssg/styles.css";
+/* @sigx:endif */
 /* @sigx:if !ssg */
 @source "../node_modules/@sigx/daisyui/dist/**/*.js";
 /* @sigx:endif */
@@ -24,5 +28,11 @@
     .prose h1 { @apply text-3xl font-bold mb-4; }
     .prose p, .prose li { @apply mb-2; }
     .prose ul { @apply list-disc pl-6; }
+    /* @sigx:if ssg */
+    /* The page: a column in the middle, not the starter's centring grid. */
+    .app-main.prose { @apply block mx-auto; place-items: normal; }
+    .prose h2 { @apply text-xl font-semibold mt-8 mb-3; }
+    .prose .card { @apply mx-auto my-6; }
+    /* @sigx:endif */
     code { @apply rounded bg-base-300 px-1 py-0.5 text-[0.92em]; }
 }

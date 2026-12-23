@@ -147,6 +147,17 @@ describe('composeProject', () => {
         expect(ssg).not.toContain('@source');
     });
 
+    it.each(['none', 'tailwind', 'daisyui'] as const)('styles what ssg renders, on static sites only (%s)', (styling) => {
+        const ssg = text(compose({ kind: 'ssg', styling }).tree.get('src/styles/global.css')!)!;
+        const spa = text(compose({ kind: 'spa', styling }).tree.get('src/styles.css')!)!;
+        expect(ssg).toContain('@import "@sigx/ssg/styles.css";');
+        expect(ssg).toContain('.app-main.prose {');
+        expect(spa).not.toContain('@sigx/ssg');
+        expect(spa).not.toContain('.app-main.prose');
+        // An @import after any other rule is ignored by the browser.
+        expect(ssg.replace(/\/\*[\s\S]*?\*\//g, '')).toMatch(/^\s*(@import [^;]+;\s*)+(?![\s\S]*@import)/);
+    });
+
     it('does not generate managed files for raw (lynx) overlays', () => {
         const { tree } = compose({ kind: 'lynx' });
         expect(text(tree.get('package.json')!)).toContain('@sigx/lynx');
