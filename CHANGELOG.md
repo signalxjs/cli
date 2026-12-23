@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. Per-package changelo
 
 ## [Unreleased]
 
+### Changed
+
+- **`@sigx/cli`**: generated projects use SignalX core `^1.1.0` (was `^1.0.0`).
+
 ## [0.14.0] - 2026-09-28
 
 `@sigx/cli` 0.14.0, `@sigx/create` 0.10.0. Lynx apps now scaffold on the `@sigx/lynx` 0.34 line, and the catalog `@sigx/lynx` line moves to `^0.34.0`.
