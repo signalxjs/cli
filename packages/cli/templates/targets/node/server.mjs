@@ -2,8 +2,8 @@
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the `dist/` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';

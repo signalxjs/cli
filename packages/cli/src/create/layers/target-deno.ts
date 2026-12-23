@@ -1,5 +1,5 @@
 import type { Layer } from '../layer.js';
-import { NODE_DEV_OVERLAY, nodeDevServer } from './node-dev.js';
+import { NODE_DEV_COMMAND, NODE_DEV_OVERLAY, nodeDevServer } from './node-dev.js';
 
 /**
  * Deno / Deno Deploy: an inline adapter bundles the server with the `deno`
@@ -13,7 +13,7 @@ export const targetDeno: Layer = {
         'deno.json': `{
     "nodeModulesDir": "auto",
     "tasks": {
-        "dev": "node server.mjs",
+        "dev": "${NODE_DEV_COMMAND}",
         "build": "vite build --app",
         "start": "deno run --allow-net --allow-read --allow-env dist/server/entry.deno.js",
         "deploy": "deno deploy"

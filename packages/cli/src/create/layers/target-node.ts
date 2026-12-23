@@ -1,5 +1,5 @@
 import type { Layer } from '../layer.js';
-import { NODE_DEV_OVERLAY, nodeDevServer } from './node-dev.js';
+import { ENV_FILE_FLAG, NODE_DEV_OVERLAY, nodeDevServer } from './node-dev.js';
 
 /**
  * Node target: `server.mjs` is Express in two modes — Vite middleware +
@@ -13,7 +13,7 @@ export const targetNode: Layer = {
         const base = nodeDevServer({ production: true });
         return {
             ...base,
-            scripts: { ...base.scripts, start: 'cross-env NODE_ENV=production node --conditions production server.mjs' },
+            scripts: { ...base.scripts, start: `cross-env NODE_ENV=production node ${ENV_FILE_FLAG} --conditions production server.mjs` },
         };
     },
     readme: ({ pm }) => [
@@ -27,7 +27,7 @@ export const targetNode: Layer = {
                 'NODE_ENV=production node --conditions production server.mjs',
                 '```',
                 '',
-                'Any host that runs Node works — copy `dist/`, `server.mjs`, `package.json` and install production dependencies. `PORT` sets the port (default 3000).',
+                'Any host that runs Node works — copy `dist/`, `server.mjs`, `package.json` and install production dependencies. `PORT` sets the port (default 3000). Set keys and other settings in the host\'s environment, or run `' + pm.run('start') + '`, which also reads a `.env` file.',
             ].join('\n'),
         },
     ],

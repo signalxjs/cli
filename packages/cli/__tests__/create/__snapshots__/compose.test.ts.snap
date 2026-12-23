@@ -3843,7 +3843,7 @@ Bun runs the same \`dist/\` build Node would (it resolves \`node_modules\` and h
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "start": "bun --conditions=production server.bun.ts"
     },
@@ -3930,8 +3930,8 @@ console.log(\`[my-app] bun production server on http://localhost:\${port}\`);
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -4315,7 +4315,7 @@ Bun runs the same \`dist/\` build Node would (it resolves \`node_modules\` and h
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "start": "bun --conditions=production server.bun.ts"
     },
@@ -4419,8 +4419,8 @@ console.log(\`[my-app] bun production server on http://localhost:\${port}\`);
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -4833,7 +4833,7 @@ pnpm deploy     # wrangler deploy (run \`pnpm exec wrangler login\` once)
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "preview": "wrangler dev",
         "deploy": "wrangler deploy"
@@ -4875,8 +4875,8 @@ onlyBuiltDependencies:
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -5192,6 +5192,14 @@ export default defineConfig(({ command }) => ({
 exports[`composeProject > ssr-cloudflare-islands-server-fn > matches the snapshot 1`] = `
 {
   "files": [
+    "==> .env.example <==
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -5221,6 +5229,8 @@ A server-rendered SignalX app — one \`vite build --app\` produces the client a
 pnpm install
 pnpm dev
 \`\`\`
+
+Copy \`.env.example\` to \`.env\` for keys and other server settings; \`pnpm dev\` loads it into \`process.env\`.
 
 ## Scripts
 
@@ -5293,7 +5303,7 @@ pnpm deploy     # wrangler deploy (run \`pnpm exec wrangler login\` once)
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "preview": "wrangler dev",
         "deploy": "wrangler deploy"
@@ -5337,8 +5347,8 @@ onlyBuiltDependencies:
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -5832,7 +5842,7 @@ pnpm deploy     # wrangler deploy (run \`pnpm exec wrangler login\` once)
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "preview": "wrangler dev",
         "deploy": "wrangler deploy"
@@ -5878,8 +5888,8 @@ onlyBuiltDependencies:
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -6270,7 +6280,7 @@ The server build is fully bundled with the \`deno\` condition; only \`jsr:\` imp
 {
     "nodeModulesDir": "auto",
     "tasks": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "start": "deno run --allow-net --allow-read --allow-env dist/server/entry.deno.js",
         "deploy": "deno deploy"
@@ -6299,7 +6309,7 @@ The server build is fully bundled with the \`deno\` condition; only \`jsr:\` imp
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "start": "deno run --allow-net --allow-read --allow-env dist/server/entry.deno.js",
         "deploy": "deno deploy"
@@ -6326,8 +6336,8 @@ The server build is fully bundled with the \`deno\` condition; only \`jsr:\` imp
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -6715,7 +6725,7 @@ The server build is fully bundled with the \`deno\` condition; only \`jsr:\` imp
 {
     "nodeModulesDir": "auto",
     "tasks": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "start": "deno run --allow-net --allow-read --allow-env dist/server/entry.deno.js",
         "deploy": "deno deploy"
@@ -6744,7 +6754,7 @@ The server build is fully bundled with the \`deno\` condition; only \`jsr:\` imp
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "start": "deno run --allow-net --allow-read --allow-env dist/server/entry.deno.js",
         "deploy": "deno deploy"
@@ -6773,8 +6783,8 @@ The server build is fully bundled with the \`deno\` condition; only \`jsr:\` imp
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -7266,7 +7276,7 @@ Or connect the repository in Netlify — \`netlify.toml\` already sets the build
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "deploy": "netlify deploy --prod --no-build"
     },
@@ -7294,8 +7304,8 @@ Or connect the repository in Netlify — \`netlify.toml\` already sets the build
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -7664,7 +7674,7 @@ pnpm dev
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -7693,9 +7703,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs"
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs"
     },
     "dependencies": {
         "sigx": "<core>",
@@ -7720,8 +7730,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -7997,6 +8007,14 @@ export default defineConfig(({ command }) => ({
 exports[`composeProject > ssr-node-all-extras > matches the snapshot 1`] = `
 {
   "files": [
+    "==> .env.example <==
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -8029,6 +8047,8 @@ A server-rendered SignalX app — one \`vite build --app\` produces the client a
 pnpm install
 pnpm dev
 \`\`\`
+
+Copy \`.env.example\` to \`.env\` for keys and other server settings; \`pnpm dev\` and \`pnpm start\` load it into \`process.env\`.
 
 ## Scripts
 
@@ -8074,7 +8094,7 @@ Docs: https://sigx.dev/core/docs/server-functions/
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -8103,9 +8123,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs",
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs",
         "test": "vitest run",
         "test:watch": "vitest",
         "lint": "oxlint src"
@@ -8140,8 +8160,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -8707,7 +8727,7 @@ Tailwind CSS 4 + daisyUI 5. Themes are declared in \`src/styles.css\` (\`@plugin
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -8736,9 +8756,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs"
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs"
     },
     "dependencies": {
         "sigx": "<core>",
@@ -8767,8 +8787,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -9043,7 +9063,7 @@ Island components live in \`src/islands/\`. Docs: https://sigx.dev/core/docs/isl
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -9072,9 +9092,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs"
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs"
     },
     "dependencies": {
         "sigx": "<core>",
@@ -9100,8 +9120,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -9456,7 +9476,7 @@ Docs: https://sigx.dev/core/docs/resume/
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -9485,9 +9505,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs"
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs"
     },
     "dependencies": {
         "sigx": "<core>",
@@ -9514,8 +9534,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -9847,6 +9867,14 @@ export default defineConfig(({ command }) => ({
 exports[`composeProject > ssr-node-resume-server-fn-testing > matches the snapshot 1`] = `
 {
   "files": [
+    "==> .env.example <==
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -9879,6 +9907,8 @@ A server-rendered SignalX app — one \`vite build --app\` produces the client a
 pnpm install
 pnpm dev
 \`\`\`
+
+Copy \`.env.example\` to \`.env\` for keys and other server settings; \`pnpm dev\` and \`pnpm start\` load it into \`process.env\`.
 
 ## Scripts
 
@@ -9922,7 +9952,7 @@ Docs: https://sigx.dev/core/docs/server-functions/
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -9951,9 +9981,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs",
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs",
         "test": "vitest run",
         "test:watch": "vitest",
         "lint": "oxlint src"
@@ -9986,8 +10016,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -10409,6 +10439,14 @@ export default defineConfig(async (env) => {
 exports[`composeProject > ssr-node-server-fn > matches the snapshot 1`] = `
 {
   "files": [
+    "==> .env.example <==
+# Copy this file to \`.env\` and fill in your values. The \`dev\` script loads
+# \`.env\` into \`process.env\`. Git ignores \`.env\`, so your keys stay out of it.
+#
+# Read them in \`*.server.ts\` files:  process.env.EXAMPLE_API_KEY
+# A name that starts with VITE_ is public: its value ends up in the browser.
+EXAMPLE_API_KEY=
+",
     "==> .gitignore <==
 # base
 node_modules
@@ -10434,6 +10472,8 @@ A server-rendered SignalX app — one \`vite build --app\` produces the client a
 pnpm install
 pnpm dev
 \`\`\`
+
+Copy \`.env.example\` to \`.env\` for keys and other server settings; \`pnpm dev\` and \`pnpm start\` load it into \`process.env\`.
 
 ## Scripts
 
@@ -10461,7 +10501,7 @@ Docs: https://sigx.dev/core/docs/server-functions/
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`pnpm start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -10490,9 +10530,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs"
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs"
     },
     "dependencies": {
         "sigx": "<core>",
@@ -10518,8 +10558,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -10896,7 +10936,7 @@ Tailwind CSS 4 via \`@tailwindcss/vite\` — no config file needed. \`src/styles
 NODE_ENV=production node --conditions production server.mjs
 \`\`\`
 
-Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000).
+Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json\` and install production dependencies. \`PORT\` sets the port (default 3000). Set keys and other settings in the host's environment, or run \`bun run start\`, which also reads a \`.env\` file.
 
 ## Learn more
 
@@ -10925,9 +10965,9 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
-        "start": "cross-env NODE_ENV=production node --conditions production server.mjs"
+        "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env --conditions production server.mjs"
     },
     "dependencies": {
         "sigx": "<core>",
@@ -10954,8 +10994,8 @@ Any host that runs Node works — copy \`dist/\`, \`server.mjs\`, \`package.json
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -11251,7 +11291,7 @@ Day-to-day development runs on the Vite dev server (\`pnpm dev\`).
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "deploy": "vercel deploy --prebuilt"
     },
@@ -11278,8 +11318,8 @@ Day-to-day development runs on the Vite dev server (\`pnpm dev\`).
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -11669,7 +11709,7 @@ Day-to-day development runs on the Vite dev server (\`pnpm dev\`).
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node server.mjs",
+        "dev": "node --env-file-if-exists=.env server.mjs",
         "build": "vite build --app",
         "deploy": "vercel deploy --prebuilt"
     },
@@ -11698,8 +11738,8 @@ Day-to-day development runs on the Vite dev server (\`pnpm dev\`).
 //   dev   Vite middleware + createDevRequestHandler (HMR, per-request entry load)
 //   prod  static assets + createRequestHandler over the \`dist/\` build
 //
-//     node server.mjs                                         # dev
-//     NODE_ENV=production node --conditions production server.mjs   # prod
+//     node --env-file-if-exists=.env server.mjs                      # dev
+//     NODE_ENV=production node --conditions production server.mjs    # prod
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';

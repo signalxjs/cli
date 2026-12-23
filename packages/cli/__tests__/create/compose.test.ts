@@ -13,7 +13,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { composeProject } from '../../src/create/compose.js';
-import { normalizeSpec, type SpecInput } from '../../src/create/spec.js';
+import { normalizeSpec, RENDERS, TARGETS, type SpecInput } from '../../src/create/spec.js';
 import { SIGX_CORE, SIGX_CORE_PACKAGES } from '../../src/create/versions.js';
 
 const MATRIX: Array<[string, Omit<SpecInput, 'name'>]> = [
@@ -90,7 +90,7 @@ describe('composeProject', () => {
             const pkg = JSON.parse(text(tree.get('package.json')!)!);
             expect(pkg.name).toBe('my-app');
             for (const [script, cmd] of Object.entries<string>(pkg.scripts ?? {})) {
-                for (const match of cmd.matchAll(/(?:^|\s)node\s+(\S+\.[cm]?js)/g)) {
+                for (const match of cmd.matchAll(/(?:^|\s)node\s+(?:-.*\s)?(\S+\.[cm]?js)/g)) {
                     expect(tree.has(match[1]), `"${script}" runs ${match[1]}, not in tree`).toBe(true);
                 }
             }
@@ -237,8 +237,43 @@ describe('composeProject', () => {
         const pkg = JSON.parse(text(compose({ kind: 'ssr', target: 'cloudflare' }).tree.get('package.json')!)!);
         expect(pkg.dependencies.express).toBeUndefined();
         expect(pkg.devDependencies.express).toBeDefined();
-        expect(pkg.scripts.dev).toBe('node server.mjs');
+        expect(pkg.scripts.dev).toBe('node --env-file-if-exists=.env server.mjs');
         expect(pkg.scripts.deploy).toBe('wrangler deploy');
+    });
+});
+
+describe('.env (#113)', () => {
+    const FLAG = '--env-file-if-exists=.env';
+    const SSR = TARGETS.flatMap((target) => RENDERS.flatMap((render) => [false, true].map((serverFn) => ({ target, render, serverFn }))));
+
+    it.each(SSR)('$target, $render, server functions: $serverFn', ({ target, render, serverFn }) => {
+        const { tree } = compose({ kind: 'ssr', target, render, features: serverFn ? ['server-fn'] : [] });
+        const pkg = JSON.parse(text(tree.get('package.json')!)!);
+
+        // Every command that starts server.mjs loads the file, in deno.json too.
+        const tasks = tree.has('deno.json') ? JSON.parse(text(tree.get('deno.json')!)!).tasks : {};
+        const commands = [...Object.values(pkg.scripts), ...Object.values(tasks)] as string[];
+        const servers = commands.filter((c) => c.includes('server.mjs'));
+        expect(servers).toContain(pkg.scripts.dev);
+        for (const command of servers) expect(command).toMatch(/\bnode --env-file-if-exists=\.env .*server\.mjs$/);
+
+        // The other targets keep their platform's own way in production.
+        if (target === 'node') expect(pkg.scripts.start).toContain(FLAG);
+        else expect(pkg.scripts.start ?? '').not.toContain(FLAG);
+
+        expect(tree.has('.env.example')).toBe(serverFn);
+        if (serverFn) expect(text(tree.get('.env.example')!)).toMatch(/^EXAMPLE_API_KEY=$/m);
+        const readme = text(tree.get('README.md')!)!;
+        expect(readme.includes('Copy `.env.example` to `.env`')).toBe(serverFn);
+        expect(text(tree.get('.gitignore')!)).toMatch(/^\.env\n\.env\.\*\n!\.env\.example$/m);
+    });
+
+    it('stays out of projects without a server', () => {
+        for (const kind of ['spa', 'ssg', 'terminal'] as const) {
+            const { tree } = compose({ kind });
+            expect(tree.has('.env.example')).toBe(false);
+            expect(text(tree.get('package.json')!)).not.toContain('--env-file');
+        }
     });
 });
 
