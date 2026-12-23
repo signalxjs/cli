@@ -35,7 +35,7 @@ jobs:
       # checkout v7 + create-pull-request v8 verified to create and update a PR (signalxjs/repo-template#40).
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
