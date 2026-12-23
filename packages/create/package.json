@@ -39,7 +39,7 @@
     "devDependencies": {
         "@sigx/vite": "catalog:",
         "typescript": "^7.0.2",
-        "vite": "^8.0.12"
+        "vite": "^8.4.5"
     },
     "publishConfig": {
         "access": "public"
