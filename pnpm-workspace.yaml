@@ -12,7 +12,7 @@ onlyBuiltDependencies:
 # to a new core minor — `pnpm sync:core X.Y` does exactly that. Consumed via
 # `"catalog:"` in package.json; `pnpm pack` rewrites it to the concrete range.
 catalog:
-  "@sigx/vite": ^1.0.0
+  "@sigx/vite": ^1.1.0
   # Companion packages (own release lines). Not policed by verify:catalog — the
   # single-minor rule is a core-only concern — but consumed by the scaffolder:
   # scripts/gen-versions.mjs writes them into packages/cli/src/create/versions.ts
