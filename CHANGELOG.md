@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. Per-package changelo
 
 ## [Unreleased]
 
+### Added
+
+- **New SSR projects read a `.env` file** (#113). `dev`, and `start` on the Node target, load it into `process.env` with Node's `--env-file-if-exists`, so keys for server code no longer have to go on the command line. A project with server functions also has a `.env.example` to copy. Without a `.env`, Node prints one line saying so and carries on. For an existing project, add the flag yourself: `node --env-file-if-exists=.env server.mjs`.
+
 ### Fixed
 
 - The pages of a new static site look finished (#146). Their text is a left-aligned column in the middle of the window; it was off centre. A heading's `#` link shows only while you point at the heading. Code blocks get the frame, the copy button and the light and dark colours of `@sigx/ssg`, whose stylesheet the template now imports.

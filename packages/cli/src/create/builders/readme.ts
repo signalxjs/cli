@@ -24,7 +24,7 @@ export class ReadmeBuilder {
         if (sections) this.sections.push(...sections);
     }
 
-    render(scripts: { has(name: string): boolean }): string {
+    render(scripts: { has(name: string): boolean }, opts: { envExample?: boolean } = {}): string {
         const { spec, pm } = this.ctx;
         const lines: string[] = [
             `# ${spec.name}`,
@@ -39,6 +39,11 @@ export class ReadmeBuilder {
             '```',
             '',
         ];
+        if (opts.envExample) {
+            // Only the Node target runs `server.mjs`, and so the flag, in production.
+            const readers = [pm.run('dev'), ...(spec.target === 'node' ? [pm.run('start')] : [])].map((c) => `\`${c}\``);
+            lines.push(`Copy \`.env.example\` to \`.env\` for keys and other server settings; ${readers.join(' and ')} ${readers.length > 1 ? 'load' : 'loads'} it into \`process.env\`.`, '');
+        }
         const cmds: string[] = [];
         if (scripts.has('build')) cmds.push(`- \`${pm.run('build')}\` — production build`);
         if (scripts.has('start')) cmds.push(`- \`${pm.run('start')}\` — run the production build`);

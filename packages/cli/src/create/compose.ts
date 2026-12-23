@@ -89,7 +89,7 @@ export function composeProject(spec: ProjectSpec, opts: ComposeOptions = {}): Co
         tree.set('tsconfig.json', ts.render());
         if (envTypes.length) tree.set('src/env.d.ts', renderEnvTypes(envTypes));
         tree.set('.gitignore', renderGitignore(gitignore));
-        tree.set('README.md', readme.render({ has: (n) => pkg.hasScript(n) }));
+        tree.set('README.md', readme.render({ has: (n) => pkg.hasScript(n) }, { envExample: tree.has('.env.example') }));
     }
     // Raw overlays (Lynx) ship their own package.json but still need build
     // approval: without it pnpm skips the install scripts (and pnpm 11 fails
