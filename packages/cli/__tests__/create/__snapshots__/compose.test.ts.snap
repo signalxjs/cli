@@ -2918,6 +2918,9 @@ Edit \`src/pages/index.mdx\` and save to see it update.
     "==> src/styles/global.css <==
 /* Plain CSS starter — the class names match daisyUI's, so swapping in
    Tailwind + daisyUI later keeps the markup as-is. */
+/* What @sigx/ssg renders itself: code windows, heading anchors. */
+@import "@sigx/ssg/styles.css";
+
 :root {
     color-scheme: light dark;
     --bg: #f6f7fb;
@@ -3004,7 +3007,9 @@ code {
 
 .nav { display: flex; gap: 1rem; }
 .app-footer { text-align: center; padding: 1rem; font-size: 0.9rem; }
-.prose { max-width: 42rem; width: 100%; }
+/* The page: a column in the middle, not the starter's centring grid. */
+.app-main.prose { display: block; place-items: normal; max-width: 42rem; width: 100%; margin-inline: auto; }
+.prose .card { margin: 1.5rem auto; }
 .prose h1 { font-size: 2rem; margin: 0 0 1rem; }
 .prose ul { padding-left: 1.5rem; }
 ",
@@ -3245,6 +3250,8 @@ Edit \`src/pages/index.mdx\` and save to see it update.
 ",
     "==> src/styles/global.css <==
 @import "tailwindcss";
+/* What @sigx/ssg renders itself: code windows, heading anchors. */
+@import "@sigx/ssg/styles.css";
 @plugin "daisyui" {
     themes: light --default, dark --prefersdark, cupcake, synthwave, dracula, nord;
 }
@@ -3267,6 +3274,10 @@ Edit \`src/pages/index.mdx\` and save to see it update.
     .prose h1 { @apply text-3xl font-bold mb-4; }
     .prose p, .prose li { @apply mb-2; }
     .prose ul { @apply list-disc pl-6; }
+    /* The page: a column in the middle, not the starter's centring grid. */
+    .app-main.prose { @apply block mx-auto; place-items: normal; }
+    .prose h2 { @apply text-xl font-semibold mt-8 mb-3; }
+    .prose .card { @apply mx-auto my-6; }
     code { @apply rounded bg-base-300 px-1 py-0.5 text-[0.92em]; }
 }
 ",
@@ -3558,6 +3569,9 @@ Edit \`src/pages/index.mdx\` and save to see it update.
     "==> src/styles/global.css <==
 /* Plain CSS starter — the class names match daisyUI's, so swapping in
    Tailwind + daisyUI later keeps the markup as-is. */
+/* What @sigx/ssg renders itself: code windows, heading anchors. */
+@import "@sigx/ssg/styles.css";
+
 :root {
     color-scheme: light dark;
     --bg: #f6f7fb;
@@ -3644,7 +3658,9 @@ code {
 
 .nav { display: flex; gap: 1rem; }
 .app-footer { text-align: center; padding: 1rem; font-size: 0.9rem; }
-.prose { max-width: 42rem; width: 100%; }
+/* The page: a column in the middle, not the starter's centring grid. */
+.app-main.prose { display: block; place-items: normal; max-width: 42rem; width: 100%; margin-inline: auto; }
+.prose .card { margin: 1.5rem auto; }
 .prose h1 { font-size: 2rem; margin: 0 0 1rem; }
 .prose ul { padding-left: 1.5rem; }
 ",
